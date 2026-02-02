@@ -1,16 +1,22 @@
 # 🔐 MQTT Secure Payment System
 
-A secure IoT payment gateway integrating ESP32, MQTT, and Razorpay for real-time payment processing and device control.
+[![License: ISC](https://img.shields.io/badge/License-ISC-blue.svg)](https://opensource.org/licenses/ISC)
+[![Node.js](https://img.shields.io/badge/Node.js-v14+-green.svg)](https://nodejs.org/)
+[![ESP32](https://img.shields.io/badge/ESP32-Compatible-red.svg)](https://www.espressif.com/en/products/socs/esp32)
+
+A production-ready IoT payment gateway integrating ESP32 microcontrollers, MQTT protocol, and Razorpay payment processing for secure real-time transactions and device control.
 
 ## 📋 Project Overview
 
-This project implements a secure payment system for IoT devices (e.g., vending machines, smart dispensers) using:
-- **ESP32** microcontroller for hardware control
-- **MQTT** protocol for real-time communication
-- **Razorpay** payment gateway integration
-- **Node.js/Express** backend server
-- **PostgreSQL** database for transaction logging
-- **Web dashboard** for monitoring and control
+This system enables secure payment processing for IoT devices such as vending machines, smart lockers, and automated dispensers. Built with industry-standard security practices and real-time communication protocols.
+
+**Key Components:**
+- **ESP32** - Microcontroller for hardware interface and control
+- **MQTT (TLS/SSL)** - Secure real-time bidirectional communication
+- **Razorpay** - Payment gateway with webhook integration
+- **Node.js/Express** - RESTful API backend
+- **PostgreSQL** - Transaction database (Neon.tech cloud)
+- **Responsive Web Dashboard** - User and admin interfaces
 
 ## 🏗️ Architecture
 
@@ -37,35 +43,37 @@ This project implements a secure payment system for IoT devices (e.g., vending m
 
 ## 🚀 Features
 
-- ✅ Secure MQTT communication with TLS/SSL
-- ✅ Real-time payment verification via Razorpay webhooks
-- ✅ ESP32 device control through MQTT
-- ✅ Admin dashboard for monitoring
-- ✅ Transaction logging in PostgreSQL
-- ✅ WebSocket support for live updates
-- ✅ Responsive web interface
+- ✅ **Secure Communication** - TLS/SSL encrypted MQTT protocol
+- ✅ **Real-time Processing** - Instant payment verification via Razorpay webhooks
+- ✅ **Remote Control** - ESP32 device management through MQTT
+- ✅ **Admin Dashboard** - Real-time monitoring and transaction management
+- ✅ **Transaction Logging** - Complete audit trail in PostgreSQL
+- ✅ **WebSocket Support** - Live updates without polling
+- ✅ **Responsive Design** - Mobile-friendly user interfaces
+- ✅ **Scalable Architecture** - Cloud-ready deployment on Vercel
 
 ## 📁 Project Structure
 
 ```
 .
-├── backend/
+├── backend/                   # Node.js backend server
 │   ├── api/
-│   │   └── index.js          # Main backend server
+│   │   └── index.js          # Main API server with MQTT & Razorpay
 │   ├── app/
-│   │   └── index.js          # Alternative server entry
-│   ├── package.json
-│   ├── vercel.json
-│   └── .env.example          # Environment template
-├── frontend/
-│   ├── index.html            # Main web interface
-│   ├── admin-dashboard.html  # Admin panel
-│   ├── script.js             # Frontend logic
-│   ├── admin.js              # Admin panel logic
-│   └── style.css             # Styling
-├── MQTT_Secure_INO_V01/
-│   └── MQTT_Secure_INO_V01 demo.ino  # ESP32 firmware
-└── README.md
+│   │   └── index.js          # Simplified payment webhook server
+│   ├── package.json          # Dependencies and scripts
+│   ├── vercel.json           # Vercel deployment config
+│   └── .env.example          # Environment variables template
+├── frontend/                  # Web interface
+│   ├── index.html            # User payment interface
+│   ├── admin-dashboard.html  # Admin monitoring panel
+│   ├── style.css             # Responsive styling
+│   └── config.template.js    # Configuration template
+├── MQTT_Secure_INO_V01/      # ESP32 firmware (not in repo)
+│   └── demo.ino              # Arduino code for ESP32
+├── .gitignore                # Protected files (credentials)
+├── SECURITY.md               # Security guidelines
+└── README.md                 # Project documentation
 ```
 
 ## 🛠️ Technologies Used
@@ -90,10 +98,12 @@ This project implements a secure payment system for IoT devices (e.g., vending m
 
 ## 📦 Installation & Setup
 
+> **⚠️ Important:** This repository does not contain sensitive credentials. You'll need to configure your own API keys, database credentials, and MQTT broker settings using the provided templates.
+
 ### Prerequisites
 - Node.js (v14 or higher)
 - PostgreSQL database (or Neon.tech account)
-- Razorpay account
+- Razorpay account (for payment processing)
 - HiveMQ Cloud account (or any MQTT broker)
 - Arduino IDE with ESP32 board support
 
@@ -101,7 +111,7 @@ This project implements a secure payment system for IoT devices (e.g., vending m
 
 1. **Clone the repository**
    ```bash
-   git clone <your-repo-url>
+   git clone https://github.com/ss41max/mqtt-secure-payment-system.git
    cd mqtt-secure-payment-system
    ```
 
@@ -117,13 +127,14 @@ This project implements a secure payment system for IoT devices (e.g., vending m
    cp .env.example .env
    
    # Edit .env with your credentials
-   nano .env
    ```
 
    Required variables:
-   - `DATABASE_URL` - PostgreSQL connection string
+   - `DATABASE_URL` - PostgreSQL connection string (from Neon.tech or your DB)
    - `RAZORPAY_WEBHOOK_SECRET` - Your Razorpay webhook secret
-   - `MQTT_HOST`, `MQTT_USER`, `MQTT_PASS` - MQTT broker credentials
+   - `MQTT_BROKER` - MQTT broker URL (e.g., mqtts://your-broker.hivemq.cloud:8883)
+   - `MQTT_USER` - MQTT username
+   - `MQTT_PASS` - MQTT password
 
 4. **Start the backend server**
    ```bash
@@ -133,11 +144,11 @@ This project implements a secure payment system for IoT devices (e.g., vending m
 
 ### Frontend Setup
 
-1. **Update configuration**
-   - Edit `frontend/script.js`
-   - Update MQTT broker details (lines 3-10)
-   - Update backend URL (line 19-21)
-   - **⚠️ Use environment variables for credentials in production**
+1. **Configure MQTT and backend settings**
+   - Create `frontend/script.js` and `frontend/admin.js` from templates
+   - Update MQTT broker details
+   - Update backend URL
+   - Add your MQTT credentials
 
 2. **Serve the frontend**
    ```bash
@@ -275,9 +286,9 @@ This project is licensed under the ISC License.
 
 ## 👨‍💻 Author
 
-**Your Name**
-- GitHub: [@yourusername](https://github.com/yourusername)
-- Project Link: [https://github.com/yourusername/mqtt-secure-payment-system](https://github.com/yourusername/mqtt-secure-payment-system)
+**Shivam**
+- GitHub: [@ss41max](https://github.com/ss41max)
+- Project Link: [https://github.com/ss41max/mqtt-secure-payment-system](https://github.com/ss41max/mqtt-secure-payment-system)
 
 ## 🙏 Acknowledgments
 

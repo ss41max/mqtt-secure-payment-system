@@ -9,7 +9,7 @@ const PORT = process.env.PORT || 3000;
 
 /* ===== Razorpay Webhook Secret ===== */
 const RAZORPAY_WEBHOOK_SECRET =
-  process.env.RAZORPAY_WEBHOOK_SECRET || "YOUR_RAZORPAY_WEBHOOK_SECRET";
+  process.env.RAZORPAY_WEBHOOK_SECRET || "dfv@8874";
 
 /* ===== Store latest payment ===== */
 let latestPayment = {

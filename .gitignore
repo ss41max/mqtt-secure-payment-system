@@ -4,6 +4,11 @@
 .env.production
 *.env
 
+# Local credentials file - NEVER commit this!
+.credentials.local
+credentials.local
+*.credentials.local
+
 # Files with actual credentials (local development only)
 frontend/script.js
 frontend/admin.js

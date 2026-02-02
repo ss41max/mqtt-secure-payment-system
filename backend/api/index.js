@@ -12,9 +12,9 @@ dotenv.config();
 const app = express();
 
 /* ===== MQTT Setup ===== */
-const mqttClient = mqtt.connect(process.env.MQTT_BROKER || 'mqtts://d81c3cd5abb4432bb5b7729e27766fa9.s1.eu.hivemq.cloud:8883', {
-  username: process.env.MQTT_USER || 'ESP32_MQTT_test',
-  password: process.env.MQTT_PASS || 'ESP@mqtt123',
+const mqttClient = mqtt.connect(process.env.MQTT_BROKER || 'mqtts://your-broker.hivemq.cloud:8883', {
+  username: process.env.MQTT_USER,
+  password: process.env.MQTT_PASS,
   rejectUnauthorized: false
 });
 
@@ -30,9 +30,9 @@ mqttClient.on('error', (err) => {
 /* ===== Quick MQTT Publish (Vercel-compatible) ===== */
 function publishToESP32(topic, message) {
   return new Promise((resolve, reject) => {
-    const client = mqtt.connect('mqtts://d81c3cd5abb4432bb5b7729e27766fa9.s1.eu.hivemq.cloud:8883', {
-      username: 'ESP32_MQTT_test',
-      password: 'ESP@mqtt123',
+    const client = mqtt.connect(process.env.MQTT_BROKER || 'mqtts://your-broker.hivemq.cloud:8883', {
+      username: process.env.MQTT_USER,
+      password: process.env.MQTT_PASS,
       rejectUnauthorized: false,
       connectTimeout: 10000
     });
@@ -71,8 +71,11 @@ function publishToESP32(topic, message) {
 app.use(cors({ origin: "*" }));
 
 /* ===== Razorpay Webhook Secret ===== */
-const RAZORPAY_WEBHOOK_SECRET =
-  process.env.RAZORPAY_WEBHOOK_SECRET || "Shivam@8874";
+const RAZORPAY_WEBHOOK_SECRET = process.env.RAZORPAY_WEBHOOK_SECRET;
+
+if (!RAZORPAY_WEBHOOK_SECRET) {
+  console.warn('⚠️  RAZORPAY_WEBHOOK_SECRET not set in environment variables');
+}
 
 /* ===== Postgres Connection ===== */
 const pool = new Pool({

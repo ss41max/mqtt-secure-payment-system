@@ -28,12 +28,12 @@
 - [ ] Replace with placeholders
 
 **File: `backend/api/index.js`**
-- [ ] Line 17: MQTT password fallback - Replace "ESP@mqtt123" with "YOUR_MQTT_PASS"
+- [ ] Line 17: MQTT password fallback - Replace with "YOUR_MQTT_PASS"
 - [ ] Line 35: MQTT password - Replace with "YOUR_MQTT_PASS"
-- [ ] Line 75: Razorpay secret fallback - Replace "Shivam@8874" with "YOUR_SECRET"
+- [ ] Line 75: Razorpay secret fallback - Replace with "YOUR_SECRET"
 
 **File: `backend/app/index.js`**
-- [ ] Line 12: Razorpay secret fallback - Replace "dfv@8874" with "YOUR_SECRET"
+- [ ] Line 12: Razorpay secret fallback - Replace with "YOUR_SECRET"
 
 **File: `MQTT_Secure_INO_V01/MQTT_Secure_INO_V01 demo.ino`**
 - [ ] Line 17: WiFi SSID - Replace with "YOUR_WIFI_SSID"

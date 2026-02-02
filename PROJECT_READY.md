@@ -38,16 +38,16 @@
 
 ### Frontend (script.js & admin.js):
 ```
-✓ MQTT Host: d81c3cd5abb4432bb5b7729e27766fa9.s1.eu.hivemq.cloud
-✓ MQTT User: ESP32_MQTT_test
-✓ Backend URL: mqtt-backend-blond.vercel.app
+✓ MQTT Host: your-broker.hivemq.cloud
+✓ MQTT User: YOUR_MQTT_USERNAME
+✓ Backend URL: your-backend-url.vercel.app
 ```
 
 ### ESP32 (Arduino .ino file):
 ```
-✓ WiFi SSID: ASP-45
+✓ WiFi SSID: YOUR_WIFI_SSID
 ✓ MQTT Broker: HiveMQ Cloud
-✓ MQTT User: ESP32_MQTT_test
+✓ MQTT User: YOUR_MQTT_USERNAME
 ```
 
 ---
